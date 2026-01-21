@@ -1,6 +1,26 @@
 import { Schema, model, models } from "mongoose";
 
-const ItemsSchema = new Schema({
+
+type ItemsType = {
+  name: string;
+  desc: string;
+  price: number;
+  oldPrice: number;
+  stock: number;
+  sold: number;
+  dateAdded: Date;
+  totalStars: number;
+  type: string;
+  image: string;
+  // newTag: boolean;
+  favouriteUsers: { refId: Schema.Types.ObjectId }[];
+  cartUsers: { refId: Schema.Types.ObjectId }[];
+  comments: { refId: Schema.Types.ObjectId }[];
+};
+
+type ItemsSchemaType = Schema<ItemsType>;
+
+const ItemsSchema: ItemsSchemaType = new Schema({
   name: {
     type: String,
     required: [true, "namer is required duh"],
@@ -64,4 +84,5 @@ const ItemsSchema = new Schema({
   ],
 });
 
+// @ts-ignore
 export const Items = models?.Items || model("Items", ItemsSchema);

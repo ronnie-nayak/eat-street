@@ -10,13 +10,13 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   typescript: true,
 });
 
-export async function POST(req: NextRequest, res: NextResponse) {
+export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session) {
     return new Response("Unauthorized", { status: 401 });
   }
   await connectToDatabase();
-  const headersList = headers();
+  const headersList = await headers();
   const { page, shipping } = await req.json();
 
   const lineItems = page.map((item: { refId: Props; quantity: number }) => {
@@ -67,9 +67,8 @@ export async function POST(req: NextRequest, res: NextResponse) {
       payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
-      success_url: `${headersList.get("origin")}/homepage/thankyou?orderId=${
-        orderData._id
-      }`,
+      success_url: `${headersList.get("origin")}/homepage/thankyou?orderId=${orderData._id
+        }`,
       cancel_url: `${headersList.get("origin")}/homepage`,
     });
 

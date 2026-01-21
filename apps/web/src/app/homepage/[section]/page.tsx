@@ -1,3 +1,4 @@
+"use client";
 import { ItemsPage } from "@repo/ui";
 import { notFound } from "next/navigation";
 
